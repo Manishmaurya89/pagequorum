@@ -2,8 +2,8 @@
 
 <a href="https://manishmaurya89.github.io/pagequorum/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
-    <img alt="pagequorum web page: Keep what matters. Drop the rest. A sample page where navigation, an ad and a 'related stories' box are struck out and the heading, paragraph and table are kept." src="docs/images/hero-light.png" width="880">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Manishmaurya89/pagequorum/main/docs/images/hero-dark.png">
+    <img alt="pagequorum web page: Keep what matters. Drop the rest. A sample page where navigation, an ad and a 'related stories' box are struck out and the heading, paragraph and table are kept." src="https://raw.githubusercontent.com/Manishmaurya89/pagequorum/main/docs/images/hero-light.png" width="880">
   </picture>
 </a>
 
@@ -13,8 +13,8 @@
 Three extractors vote on every block of a page, and only what they agree on is kept.
 
 [![Tests](https://github.com/Manishmaurya89/pagequorum/actions/workflows/tests.yml/badge.svg)](https://github.com/Manishmaurya89/pagequorum/actions/workflows/tests.yml)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![MIT licence](https://img.shields.io/badge/licence-MIT-0e6a4f)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://github.com/Manishmaurya89/pagequorum/blob/main/pyproject.toml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-0e6a4f)](https://github.com/Manishmaurya89/pagequorum/blob/main/LICENSE)
 [![MCP server](https://img.shields.io/badge/MCP-server-0e6a4f)](#use-it-from-an-ai-assistant-mcp)
 [![Online demo](https://img.shields.io/badge/online-demo-1b1a16)](https://manishmaurya89.github.io/pagequorum/)
 
@@ -60,8 +60,8 @@ only the parts they agree on.
 
 <a href="https://manishmaurya89.github.io/pagequorum/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/scrape-dark.png">
-    <img alt="The web app after scraping docs.python.org/3/library/json.html: 3,600 of 3,838 words kept, 19 chunks, agreement 0.99, trafilatura and resiliparse active, readability set aside, then the clean text." src="docs/images/scrape-light.png">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Manishmaurya89/pagequorum/main/docs/images/scrape-dark.png">
+    <img alt="The web app after scraping docs.python.org/3/library/json.html: 3,600 of 3,838 words kept, 19 chunks, agreement 0.99, trafilatura and resiliparse active, readability set aside, then the clean text." src="https://raw.githubusercontent.com/Manishmaurya89/pagequorum/main/docs/images/scrape-light.png">
   </picture>
 </a>
 <p align="center"><sub>The web app on the Python <code>json</code> docs. Readability covered less than
@@ -71,7 +71,7 @@ half of what the others did on this long page, so it was set aside and the other
 ## Quick start
 
 ```bash
-pip install "pagequorum[web] @ https://github.com/Manishmaurya89/pagequorum/archive/refs/heads/main.zip"
+pip install "pagequorum[web]"
 ```
 
 ```bash
@@ -119,7 +119,7 @@ Setup needs [uv](https://docs.astral.sh/uv/); `uvx` fetches and runs pagequorum 
 demand. For Claude Code:
 
 ```bash
-claude mcp add pagequorum -- uvx --from "pagequorum[mcp] @ https://github.com/Manishmaurya89/pagequorum/archive/refs/heads/main.zip" pagequorum mcp
+claude mcp add pagequorum -- uvx --from "pagequorum[mcp]" pagequorum mcp
 ```
 
 For Claude Desktop (`claude_desktop_config.json`), Cursor (`~/.cursor/mcp.json`) and
@@ -130,7 +130,7 @@ most other clients:
   "mcpServers": {
     "pagequorum": {
       "command": "uvx",
-      "args": ["--from", "pagequorum[mcp] @ https://github.com/Manishmaurya89/pagequorum/archive/refs/heads/main.zip",
+      "args": ["--from", "pagequorum[mcp]",
                "pagequorum", "mcp"]
     }
   }
@@ -138,7 +138,7 @@ most other clients:
 ```
 
 VS Code (`.vscode/mcp.json`) uses `"servers"` instead of `"mcpServers"`, with
-`"type": "stdio"` added. Without uv: `pip install "pagequorum[mcp] @ <the same URL>"`
+`"type": "stdio"` added. Without uv: `pip install "pagequorum[mcp]"`
 and use `"command": "pagequorum", "args": ["mcp"]`.
 
 The assistant gets the agreement score at the top of every page, so it knows when to
@@ -168,8 +168,8 @@ robots.txt and the per-site delay apply as usual.
 ## Accuracy
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/f1-dark.svg">
-  <img alt="Bar chart of held-out F1 on 86 news and blog pages: rs-trafilatura 0.974, Zyte AutoExtract 0.972, pagequorum 0.963, trafilatura 2.0 0.959, Diffbot 0.950, Mozilla Readability.js 0.947, Crawl4AI 0.9.5 fit_markdown 0.799, Firecrawl 0.785 (independent run)." src="docs/images/f1-light.svg" width="760">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Manishmaurya89/pagequorum/main/docs/images/f1-dark.svg">
+  <img alt="Bar chart of held-out F1 on 86 news and blog pages: rs-trafilatura 0.974, Zyte AutoExtract 0.972, pagequorum 0.963, trafilatura 2.0 0.959, Diffbot 0.950, Mozilla Readability.js 0.947, Crawl4AI 0.9.5 fit_markdown 0.799, Firecrawl 0.785 (independent run)." src="https://raw.githubusercontent.com/Manishmaurya89/pagequorum/main/docs/images/f1-light.svg" width="760">
 </picture>
 
 Measured on the [article-extraction-benchmark](https://github.com/scrapinghub/article-extraction-benchmark),
@@ -242,17 +242,17 @@ URLs are not counted against it.
 
 </details>
 
-**Checked with the benchmark's own scorer.** [`bench/official.py`](bench/official.py) scores
+**Checked with the benchmark's own scorer.** [`bench/official.py`](https://github.com/Manishmaurya89/pagequorum/blob/main/bench/official.py) scores
 every tool with the benchmark repository's `evaluate.py`, unchanged, on all pages and on
 the held-out pages. It gives the same numbers as our scorer and runs the paired bootstrap
-quoted above ([`bench/results/official.md`](bench/results/official.md)). On 2026-11-17 the
+quoted above ([`bench/results/official.md`](https://github.com/Manishmaurya89/pagequorum/blob/main/bench/results/official.md)). On 2026-11-17 the
 whole benchmark was re-run from a fresh clone of this repository and a fresh download of
 the benchmark, and every number matched.
 
 Reproduce: `uv run python bench/download_aeb.py && uv run python bench/aeb.py`, for
 the comparison `uv run --no-project --with crawl4ai==0.9.5 python bench/run_crawl4ai.py`,
 then `uv run python bench/compare.py`, and for the official check `uv run python bench/official.py`. The chart is drawn from those results by
-`python3 docs/make_chart.py`. [`bench/README.md`](bench/README.md) has the method and a
+`python3 docs/make_chart.py`. [`bench/README.md`](https://github.com/Manishmaurya89/pagequorum/blob/main/bench/README.md) has the method and a
 log of everything tried, including what did not work.
 
 ## How it works
@@ -326,10 +326,10 @@ voter agreed on. Low consensus marks pages worth a human look.
 
 ## Install
 
-The quickest way, with the web app (no clone needed):
+From PyPI, with the web app:
 
 ```bash
-pip install "pagequorum[web] @ https://github.com/Manishmaurya89/pagequorum/archive/refs/heads/main.zip"
+pip install "pagequorum[web]"
 pagequorum serve --open
 ```
 
@@ -458,7 +458,7 @@ The numbers are in `PublicLimits` in `pagequorum/web.py`. Settings come from the
 environment: `PAGEQUORUM_CORS_ORIGINS` (web pages that may call the API),
 `PAGEQUORUM_ALLOWED_HOSTS` (also `RENDER_EXTERNAL_HOSTNAME`), and
 `PAGEQUORUM_CLIENT_IP_HEADER` (where the host's proxy puts the visitor's address).
-[`render.yaml`](render.yaml) deploys it on Render's free plan (New → Blueprint).
+[`render.yaml`](https://github.com/Manishmaurya89/pagequorum/blob/main/render.yaml) deploys it on Render's free plan (New → Blueprint).
 That plan sleeps after 15 idle minutes and needs about a minute to wake.
 Whoever runs a public server is responsible for the traffic it sends.
 

@@ -31,6 +31,12 @@ dependencies = [
     "charset-normalizer>=3.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Manishmaurya89/pagequorum"
+Demo = "https://manishmaurya89.github.io/pagequorum/"
+Benchmark = "https://github.com/Manishmaurya89/pagequorum/blob/main/bench/README.md"
+Issues = "https://github.com/Manishmaurya89/pagequorum/issues"
+
 [project.optional-dependencies]
 # JavaScript-rendered pages. After installing, run: playwright install chromium
 render = ["playwright>=1.40"]
@@ -54,6 +60,9 @@ dev = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["pagequorum", "tests", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["pagequorum"]

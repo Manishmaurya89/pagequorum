@@ -10,6 +10,15 @@
 
 __version__ = "0.1.0"
 
+import warnings  # noqa: E402
+
+with warnings.catch_warnings():
+    # trafilatura looks for urllib3's optional SOCKS support when it loads, and urllib3
+    # warns when PySocks is missing. pagequorum fetches with httpx, never through
+    # trafilatura's downloader, so the warning would only be noise on every run.
+    warnings.filterwarnings("ignore", message="SOCKS support in urllib3")
+    import trafilatura  # noqa: E402, F401
+
 from .crawl import CrawlEvent, crawl  # noqa: E402
 from .extract import ExtractOptions, explain, extract, extract_explained  # noqa: E402
 from .fetch import Fetcher, FetchResult  # noqa: E402
